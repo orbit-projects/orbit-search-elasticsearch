@@ -38,3 +38,31 @@ add live checks only for behavior that the SDK or a server version must confirm.
 changes, update the package README and the specific architecture, operations, or security guide that
 describes it. Report client/server versions for live checks and keep deployment validation distinct
 from local unit-test results.
+
+## Release readiness
+
+Before publication, align the alpha version and supported Python 3.11–3.14 range in
+`pyproject.toml`, `CHANGELOG.md`, and release notes. Inspect the wheel and source distribution for
+the adapter, optional Elasticsearch extra, license, typing marker, and dependency metadata. Verify
+the official async client and Elasticsearch server version range against the vendor's current
+compatibility policy and record the versions actually exercised.
+
+Review query translation and pagination against the README. Confirm portable text/exact filters
+map to parameterized Query DSL; page size remains bounded at 100; PIT plus `search_after` preserves
+the documented snapshot behavior; and signed opaque cursors reject invalid or mismatched secrets.
+Keep PIT expiration, shared high-entropy cursor secret requirements, one-minute PIT lifetime, and
+the no-retry policy visible to operators. Verify partial or timed-out results are rejected,
+cancellation propagates, vendor failures are sanitized, and client shutdown drains active searches
+and closes owned resources. Do not claim index provisioning, ingestion, mapping management, or
+application retry behavior.
+
+Review TLS and privilege guidance: SDK TLS verification stays enabled, there are no default
+credentials, and all credentials, CA roots, and cursor secrets come from protected configuration.
+Treat cursors as sensitive because they contain snapshot identifiers, and do not log them.
+
+Separate fake-client and hosted CI evidence from disposable Elasticsearch integration checks. A
+live check should identify client/server versions, TLS/auth configuration, index mappings, filters,
+partial/timeout behavior, pagination and shared-secret configuration, PIT cleanup, and client
+shutdown exercised. Remote live checks require the explicit opt-in and must not use shared or
+production indexes. One local server/client combination does not establish compatibility across
+the supported matrix or production topology; state those gaps in release notes.
