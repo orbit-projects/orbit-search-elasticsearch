@@ -4,7 +4,8 @@
 `orbit-search` capability. Install both explicitly:
 
 ```bash
-python -m pip install 'orbit-search' 'orbit-search-elasticsearch[elasticsearch]'
+# Run from the Orbit workspace root after checking out these sibling repositories.
+python -m pip install -e ./orbit-search -e './orbit-search-elasticsearch[elasticsearch]'
 ```
 
 ```python
