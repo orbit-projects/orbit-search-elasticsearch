@@ -6,10 +6,10 @@ is not a test result.
 
 ## Local checks
 
-Install the adapter, capability, development tools, and official async client in the Orbit workspace:
+Install the development tools and official async client in an environment where the declared
+`orbit-search` dependency is available:
 
 ```bash
-python -m pip install -e ../orbit-search
 python -m pip install -e '.[dev,elasticsearch]'
 pytest
 ruff check src tests
