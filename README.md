@@ -1,12 +1,8 @@
 # Orbit Elasticsearch
 
 `orbit-search-elasticsearch` is the optional Elasticsearch provider for the provider-neutral
-`orbit-search` capability. Install both explicitly:
-
-```bash
-# Run from the Orbit workspace root after checking out these sibling repositories.
-python -m pip install -e ./orbit-search -e './orbit-search-elasticsearch[elasticsearch]'
-```
+`orbit-search` capability. Install the adapter with its `elasticsearch` extra in an environment
+where the matching `orbit-search` dependency is available.
 
 ```python
 from orbit_search_elasticsearch import ElasticsearchSearchStore
@@ -44,7 +40,10 @@ server/client combination and production topology must be established in the tar
 
 ## Documentation
 
-The package-specific guides cover [architecture](docs/architecture/overview.md), [operations and security](docs/operations/README.md), and [development](docs/development/README.md), with [security guidance](docs/security/overview.md). The [documentation index](docs/README.md) links to the full package overview and project policies.
+Read the [architecture](docs/architecture/overview.md),
+[operations and security](docs/operations/README.md), and
+[development](docs/development/README.md) guides. The [security guide](docs/security/overview.md)
+covers deployment controls. The [documentation index](docs/README.md) links to project policies.
 
 See the [changelog](CHANGELOG.md) for release history.
 
