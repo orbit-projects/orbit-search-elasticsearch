@@ -25,10 +25,10 @@ the explicit `ORBIT_ELASTICSEARCH_ALLOW_REMOTE_TESTS=1` opt-in. The test creates
 randomly named index. Review environment values before running it and use credentials with access
 limited to that disposable test cluster.
 
-The current local quality matrix passes on CPython 3.11, 3.12, 3.13, and 3.14: 7 fake-client tests
-pass on each interpreter, and the opt-in live Elasticsearch test is skipped when no endpoint is
-configured. Ruff lint and format checks, strict mypy, and wheel/sdist builds also pass for each
-version. These are local checks, not hosted CI evidence.
+The fake-client suite covers query translation, response handling, errors, and lifecycle behavior.
+It does not establish Elasticsearch server behavior. The opt-in live test exercises the configured
+service when enabled. Use hosted workflow results for CI status and record server and client
+versions when reporting a live integration run.
 
 ## Contribution guidance
 

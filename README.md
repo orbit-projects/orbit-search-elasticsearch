@@ -39,9 +39,8 @@ version compatibility, and query mappings in the deployment environment before r
 This alpha package supports Python 3.11–3.14. The official client supports async/await and
 requires explicit closure; the provider owns these lifecycle details. Current client compatibility
 is documented by Elastic: its 8.x Python client supports Elasticsearch 8.x and 9.x (not 10.x).
-The package suite passes on Python 3.11–3.14. Its local live integration check passed on Python 3.11
-against Elasticsearch 8.17.4 with `elasticsearch` 8.19.3; this does not establish production
-topology or a full server/client compatibility matrix.
+The opt-in live integration test exercises a configured service; compatibility with a particular
+server/client combination and production topology must be established in the target environment.
 
 ## Documentation
 
