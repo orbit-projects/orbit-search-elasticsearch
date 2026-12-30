@@ -73,6 +73,18 @@ def _valid_sort_values(value: object) -> bool:
     )
 
 
+def _elapsed_ms(value: object) -> int:
+    """Normalize provider timing metadata without leaking non-finite conversion errors."""
+    if (
+        isinstance(value, bool)
+        or not isinstance(value, (int, float))
+        or value < 0
+        or (isinstance(value, float) and not math.isfinite(value))
+    ):
+        raise SearchOperationError("Elasticsearch returned invalid timing metadata.")
+    return int(value)
+
+
 class ElasticsearchSearchStore:
     """Search Elasticsearch with async I/O, PIT consistency, and signed opaque cursors.
 
@@ -226,11 +238,9 @@ class ElasticsearchSearchStore:
                 if pit_id is None:
                     raise SearchOperationError("Elasticsearch returned invalid snapshot data.")
                 next_cursor = self._encode_cursor(pit_id, last_sort, fingerprint)
-            took_ms = result.get("took", 0)
-            if isinstance(took_ms, bool) or not isinstance(took_ms, (int, float)) or took_ms < 0:
-                raise SearchOperationError("Elasticsearch returned invalid timing metadata.")
+            took_ms = _elapsed_ms(result.get("took", 0))
             keep_pit = has_more
-            return SearchPage(hits=hits, next_cursor=next_cursor, took_ms=int(took_ms))
+            return SearchPage(hits=hits, next_cursor=next_cursor, took_ms=took_ms)
         finally:
             try:
                 if pit_id is not None and not keep_pit:

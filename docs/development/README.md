@@ -41,11 +41,11 @@ from local unit-test results.
 
 ## Release readiness
 
-Before publication, align the alpha version and supported Python 3.11–3.14 range in
-`pyproject.toml`, `CHANGELOG.md`, and release notes. Inspect the wheel and source distribution for
-the adapter, optional Elasticsearch extra, license, typing marker, and dependency metadata. Verify
-the official async client and Elasticsearch server version range against the vendor's current
-compatibility policy and record the versions actually exercised.
+Before publication, align the package version and supported Python 3.11–3.14 range in the release
+metadata and notes. Inspect both distribution archives for the adapter, optional Elasticsearch
+dependency, license, typing marker, and dependency metadata. Verify the official async client and
+Elasticsearch server version range against the vendor's current compatibility policy and record the
+versions actually exercised.
 
 Review query translation and pagination against the README. Confirm portable text/exact filters
 map to parameterized Query DSL; page size remains bounded at 100; PIT plus `search_after` preserves

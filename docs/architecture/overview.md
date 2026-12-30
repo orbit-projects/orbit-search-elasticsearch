@@ -37,30 +37,14 @@ Basic Auth via a secret manager. There are no default credentials. This adapter 
 indexes, ingest documents, manage mappings, or retry searches. Validate server permissions,
 version compatibility, and query mappings in the deployment environment before release.
 
-This alpha package supports Python 3.11–3.14. The official client supports async/await and
-requires explicit closure; the provider owns these lifecycle details. Current client compatibility
-is documented by Elastic: its 8.x Python client supports Elasticsearch 8.x and 9.x (not 10.x).
-The package suite passes on Python 3.11–3.14. Its local live integration check passed on Python 3.11
-against Elasticsearch 8.17.4 with `elasticsearch` 8.19.3; this does not establish production
-topology or a full server/client compatibility matrix.
+The adapter supports Python 3.11–3.14 and uses the official asynchronous Elasticsearch client.
+The provider owns client lifecycle details and closes the client during shutdown. Consult Elastic's
+current compatibility policy when selecting a client and server version pair. Runtime compatibility
+and live service behavior still require verification in the deployment environment.
 
-## Declared dependencies
-
-The following dependency declarations come from the checked-in manifests. Optional groups and development dependencies are called out separately.
-
-### `pyproject.toml`
-- `orbit-search>=0.1.0a1,<0.2`
-- Optional `elasticsearch` group: `elasticsearch[async]>=8.17,<9`.
-- Optional `dev` group: `pytest>=8,<10`, `pytest-asyncio>=0.24,<2`, `ruff>=0.8,<1`, `mypy>=1.13,<2`.
-
-Declared dependencies do not mean that optional providers or services are bundled with this package.
-
-## Implementation layout
-
-Implementation is concentrated in these modules:
-
-- `src/orbit_search_elasticsearch/__init__.py`
-- `src/orbit_search_elasticsearch/store.py`
+The adapter requires the provider-neutral `orbit-search` capability and the optional Elasticsearch
+client dependency. Neither the client nor an Elasticsearch service is bundled as a default runtime
+dependency.
 
 ## Contract mapping and ownership
 
