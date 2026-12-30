@@ -7,6 +7,7 @@ import pytest
 from orbit_search import SearchOperationError, SearchQuery
 
 from orbit_search_elasticsearch import ElasticsearchSearchStore
+from orbit_search_elasticsearch.store import _elapsed_ms
 
 
 class FakeClient:
@@ -52,6 +53,17 @@ def hit(number: int) -> dict[str, Any]:
         "_source": {"title": "hello"},
         "sort": [1.25, number],
     }
+
+
+@pytest.mark.parametrize("value", [True, -1, float("nan"), float("inf"), float("-inf"), "1"])
+def test_elapsed_time_normalization_rejects_invalid_values(value: object) -> None:
+    with pytest.raises(SearchOperationError, match="timing metadata"):
+        _elapsed_ms(value)
+
+
+def test_elapsed_time_normalization_converts_finite_provider_values() -> None:
+    assert _elapsed_ms(0) == 0
+    assert _elapsed_ms(1.9) == 1
 
 
 @pytest.mark.asyncio
